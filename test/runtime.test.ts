@@ -125,7 +125,7 @@ it("records Pi parallel workers, queued execution and nested calls per session",
     await loader.reload();
     assert.deepEqual(loader.getExtensions().errors, []);
     const modelRuntime = await ModelRuntime.create({ authPath: join(agentDir, "auth.json"), modelsPath: null, refreshOnCreate: false });
-    const model = getModel("anthropic", "claude-sonnet-4-5")!;
+    const model = getModel("anthropic", "claude-sonnet-4-6");
     await modelRuntime.setRuntimeApiKey(model.provider, "test-only-unused-key");
     const sessionManager = SessionManager.create(cwd, join(root, "sessions"));
     const { session } = await createAgentSession({
