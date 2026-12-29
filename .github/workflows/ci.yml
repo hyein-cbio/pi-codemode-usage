@@ -51,6 +51,16 @@ jobs:
           assert.equal(pi.version, lock.packages['node_modules/@earendil-works/pi-coding-agent'].version);
           JS
           npm run check
+      - name: Check real codemode_o against locked Pi
+        if: matrix.node == '24'
+        run: |
+          npm install --no-save --ignore-scripts pi-opencode-mode@0.2.6
+          TEST_CODEMODE_O=1 node --experimental-strip-types --test test/compatibility.test.ts test/runtime.test.ts
+      - name: Check minimum Pi (before worker queues)
+        if: matrix.node == '26'
+        run: |
+          npm install --no-save --ignore-scripts @earendil-works/pi-coding-agent@1.3.0
+          TEST_PI_VERSION=1.3.0 npm run check
       - name: Ensure checks did not change tracked files
         run: git diff --exit-code
 
